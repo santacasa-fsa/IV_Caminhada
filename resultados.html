@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resultados ao vivo · IV Caminhada do Amor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="qrcode.js"></script>
+<style>
+:root{
+  --azul:#1F5596; --azul-esc:#163F70; --azul-claro:#E8EFF8;
+  --rosa:#D9487A; --rosa-claro:#FCE8EF;
+  --tinta:#1B2430; --suave:#5A6675; --linha:#E3E8EF; --fundo:#F5F7FB;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--tinta);background:var(--fundo);-webkit-font-smoothing:antialiased}
+header{background:var(--azul);color:#fff;padding:18px 32px;display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+header img{height:46px;width:auto}
+header .tit{flex:1;min-width:260px}
+header h1{font-family:Montserrat,sans-serif;font-size:26px;font-weight:800;margin:0}
+header p{margin:2px 0 0;opacity:.85;font-size:14px}
+.vivo{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;background:rgba(255,255,255,.12);padding:8px 14px;border-radius:999px}
+.ponto{width:10px;height:10px;border-radius:50%;background:#5BE38C;box-shadow:0 0 0 0 rgba(91,227,140,.7);animation:pulsa 1.8s infinite}
+.ponto.off{background:#F2A33A;animation:none}
+@keyframes pulsa{70%{box-shadow:0 0 0 10px rgba(91,227,140,0)}100%{box-shadow:0 0 0 0 rgba(91,227,140,0)}}
+main{padding:24px 32px 40px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;max-width:1800px;margin:0 auto}
+.card{background:#fff;border-radius:20px;padding:22px 24px;box-shadow:0 1px 2px rgba(20,40,80,.06),0 8px 24px rgba(20,40,80,.05);min-width:0}
+.card h2{font-family:Montserrat,sans-serif;font-size:17px;font-weight:700;color:var(--azul-esc);margin:0 0 14px}
+.card h2 small{font-family:Inter,sans-serif;font-weight:500;color:var(--suave);font-size:13px;margin-left:6px}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
+@media (max-width:1100px){.c3,.c4,.c5,.c6,.c7,.c8{grid-column:span 12}}
+.kpi{display:flex;flex-direction:column;justify-content:center}
+.kpi .num{font-family:Montserrat,sans-serif;font-size:64px;font-weight:800;line-height:1;color:var(--azul)}
+.kpi .num.rosa{color:var(--rosa)}
+.kpi .num small{font-size:24px;color:var(--suave);font-weight:700}
+.kpi .rot{color:var(--suave);font-size:15px;margin-top:8px}
+.qr{display:flex;gap:18px;align-items:center}
+.qr #qrcode{background:#fff;padding:8px;border-radius:12px;border:1px solid var(--linha);flex-shrink:0}
+.qr p{margin:0 0 6px;font-size:15px;color:var(--suave)}
+.qr b{font-family:Montserrat,sans-serif;color:var(--azul-esc);font-size:18px;display:block;margin-bottom:6px}
+.qr .url{font-size:13px;word-break:break-all;color:var(--azul)}
+.linha{display:grid;grid-template-columns:minmax(150px,260px) 1fr 64px;align-items:center;gap:14px;padding:7px 0}
+.linha .nome{font-size:15px;font-weight:600}
+.grupo{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--rosa);margin:12px 0 2px}
+.trilho{height:16px;background:var(--azul-claro);border-radius:999px;overflow:hidden}
+.trilho>div{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--azul),#3C7CC4);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.trilho.r>div{background:linear-gradient(90deg,var(--rosa),#EC7FA2)}
+.linha .val{font-family:Montserrat,sans-serif;font-weight:800;font-size:20px;color:var(--azul-esc);text-align:right}
+.linha .val small{display:block;font-family:Inter,sans-serif;font-size:11px;font-weight:500;color:var(--suave)}
+.vazio{color:var(--suave);font-size:14px;padding:8px 0}
+.abertas{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.abertas div{background:var(--rosa-claro);border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.5;white-space:pre-wrap;animation:entra .5s ease both}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.erro{grid-column:span 12;background:#FFF4E0;color:#7A4A00;border-radius:14px;padding:14px 18px;font-size:15px;display:none}
+</style>
+</head>
+<body>
+<header>
+  <img src="logo-branca.png" alt="Santa Casa de Feira de Santana">
+  <div class="tit">
+    <h1>Avaliação da IV Caminhada do Amor</h1>
+    <p>Reunião do comitê organizador · resultados ao vivo</p>
+  </div>
+  <div class="vivo"><span class="ponto" id="ponto"></span><span id="status">Conectando…</span></div>
+</header>
+
+<main>
+  <div class="erro" id="erro"></div>
+
+  <section class="card c3 kpi">
+    <div class="num" id="kpiN">0</div>
+    <div class="rot">avaliações recebidas</div>
+  </section>
+  <section class="card c3 kpi">
+    <div class="num rosa" id="kpiNota">–<small> /10</small></div>
+    <div class="rot">nota geral do evento</div>
+  </section>
+  <section class="card c6 qr">
+    <div id="qrcode"></div>
+    <div>
+      <b>Aponte a câmera do celular</b>
+      <p>Responda em cerca de 3 minutos. É anônimo.</p>
+      <div class="url" id="urlForm"></div>
+    </div>
+  </section>
+
+  <section class="card c7">
+    <h2>Notas de 1 a 5 <small>média de cada item</small></h2>
+    <div id="notas"></div>
+  </section>
+
+  <div class="c5" style="display:flex;flex-direction:column;gap:20px;min-width:0">
+    <section class="card"><h2>Horário das 6h30 foi adequado?</h2><div id="horario"></div></section>
+    <section class="card"><h2>O público correspondeu às expectativas?</h2><div id="publico"></div></section>
+    <section class="card"><h2>Os estandes devem continuar?</h2><div id="estandes_continuar"></div></section>
+  </div>
+
+  <section class="card c12">
+    <h2>Estratégias de mobilização e vendas que funcionaram melhor <small>pode marcar mais de uma</small></h2>
+    <div id="estrategias"></div>
+  </section>
+
+  <section class="card c12">
+    <h2>O que manter e o que melhorar para a V Caminhada</h2>
+    <div id="abertas" class="abertas"></div>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script>
+(function(){
+  function $(id){ return document.getElementById(id); }
+  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function num(v){ var n = Number(v); return (v === "" || v == null || isNaN(n)) ? null : n; }
+  function fmt(n){ return n.toFixed(1).replace(".", ","); }
+
+  // QR code para o questionário (mesma pasta, index.html)
+  var formUrl = location.href.replace(/resultados\.html.*$/, "").replace(/[?#].*$/, "");
+  if (!/\/$/.test(formUrl) && !/\.html$/.test(formUrl)) formUrl += "/";
+  $("urlForm").textContent = formUrl;
+  try { var qr = qrcode(0, "M"); qr.addData(formUrl); qr.make(); $("qrcode").innerHTML = qr.createSvgTag({ cellSize: 5, margin: 0 }); var sv = $("qrcode").querySelector("svg"); if (sv){ sv.style.width = "150px"; sv.style.height = "150px"; sv.style.display = "block"; } } catch(e){}
+
+  var Q = {}; QUESTIONS.forEach(function(q){ Q[q.id] = q; });
+
+  function linha(nome, valorTxt, sub, pct, rosa){
+    var l = el("div", "linha");
+    l.appendChild(el("div", "nome", nome));
+    var t = el("div", "trilho" + (rosa ? " r" : "")); var f = el("div"); f.style.width = Math.max(0, Math.min(100, pct)) + "%"; t.appendChild(f);
+    l.appendChild(t);
+    var v = el("div", "val", valorTxt); if (sub) v.appendChild(el("small", null, sub));
+    l.appendChild(v);
+    return l;
+  }
+
+  function media(rows, key){
+    var vals = rows.map(function(r){ return num(r[key]); }).filter(function(v){ return v != null; });
+    if (!vals.length) return null;
+    return { m: vals.reduce(function(a,b){ return a + b; }, 0) / vals.length, n: vals.length };
+  }
+
+  function renderNotas(rows){
+    var box = $("notas"); box.innerHTML = "";
+    var grupos = [
+      { titulo: null, itens: [["local", "Espaço da caminhada"]] },
+      { titulo: "Atrações", itens: Q.atracoes.items.map(function(it){ return [it.id, it.text]; }) },
+      { titulo: "Estrutura e novidades", itens: [["kids", "Espaço Kids"], ["carropipa", "Carro-pipa"], ["estandes", "Estandes dinâmicos"]] },
+      { titulo: "Engajamento", itens: [["eng_interno", "Engajamento interno"], ["eng_externo", "Engajamento externo"]] }
+    ];
+    grupos.forEach(function(g){
+      if (g.titulo) box.appendChild(el("div", "grupo", g.titulo));
+      g.itens.forEach(function(it){
+        var r = media(rows, it[0]);
+        box.appendChild(r ? linha(it[1], fmt(r.m), r.n + (r.n === 1 ? " voto" : " votos"), (r.m / 5) * 100, g.titulo === "Atrações")
+                          : linha(it[1], "–", "sem votos", 0));
+      });
+    });
+  }
+
+  function renderChoice(rows, id, multi){
+    var q = Q[id], box = $(id); box.innerHTML = "";
+    var cont = {}; q.options.forEach(function(o){ cont[o] = 0; });
+    var total = 0;
+    rows.forEach(function(r){
+      var v = r[id]; if (v === "" || v == null) return;
+      var arr = multi ? String(v).split(";").map(function(s){ return s.trim(); }) : [String(v)];
+      total++;
+      arr.forEach(function(o){ if (o in cont) cont[o]++; });
+    });
+    if (!total){ box.appendChild(el("div", "vazio", "Aguardando respostas…")); return; }
+    q.options.forEach(function(o){
+      var pct = (cont[o] / total) * 100;
+      box.appendChild(linha(o, Math.round(pct) + "%", cont[o] + (cont[o] === 1 ? " voto" : " votos"), pct, multi));
+    });
+  }
+
+  var vistas = {};
+  function renderAbertas(rows){
+    var box = $("abertas");
+    var textos = rows.filter(function(r){ return r.aberta && String(r.aberta).trim(); });
+    if (!textos.length){ box.innerHTML = ""; box.appendChild(el("div", "vazio", "As respostas abertas aparecem aqui.")); return; }
+    if (box.querySelector(".vazio")) box.innerHTML = "";
+    textos.forEach(function(r){
+      var k = r.id || r.timestamp;
+      if (vistas[k]) return;
+      vistas[k] = true;
+      box.insertBefore(el("div", null, String(r.aberta).trim()), box.firstChild);
+    });
+  }
+
+  function render(rows){
+    $("kpiN").textContent = rows.length;
+    var nota = media(rows, "nota");
+    var k = $("kpiNota"); k.textContent = nota ? fmt(nota.m) : "–"; k.appendChild(el("small", null, " /10"));
+    renderNotas(rows);
+    renderChoice(rows, "horario"); renderChoice(rows, "publico"); renderChoice(rows, "estandes_continuar");
+    renderChoice(rows, "estrategias", true);
+    renderAbertas(rows);
+  }
+
+  function hora(){ return new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" }); }
+
+  function atualizar(){
+    if (SCRIPT_URL.indexOf("http") !== 0){
+      $("status").textContent = "Modo de teste"; $("ponto").className = "ponto off";
+      var e = $("erro"); e.style.display = "block";
+      e.textContent = "A URL do Apps Script ainda não foi configurada no arquivo config.js. Os resultados aparecerão aqui quando ela for configurada.";
+      render([]); return;
+    }
+    fetch(SCRIPT_URL + "?t=" + Date.now()).then(function(r){ return r.json(); }).then(function(d){
+      $("erro").style.display = "none";
+      $("ponto").className = "ponto";
+      $("status").textContent = "Ao vivo · " + hora();
+      render(Array.isArray(d.rows) ? d.rows : []);
+    }).catch(function(){
+      $("ponto").className = "ponto off";
+      $("status").textContent = "Reconectando…";
+    });
+  }
+  atualizar();
+  setInterval(atualizar, 5000);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F5596">
+<title>Avaliação da IV Caminhada do Amor · Santa Casa de Feira de Santana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --azul:#1F5596; --azul-esc:#163F70; --azul-claro:#E8EFF8;
+  --rosa:#D9487A; --rosa-claro:#FCE8EF;
+  --tinta:#1B2430; --suave:#5A6675; --linha:#DCE3EC; --fundo:#F5F7FB;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:Inter,system-ui,sans-serif;color:var(--tinta);background:var(--fundo);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.topo{background:var(--azul);padding:calc(14px + env(safe-area-inset-top)) 20px 14px;display:flex;justify-content:center}
+.topo img{height:40px;width:auto;display:block}
+.barra{height:6px;background:var(--azul-claro)}
+.barra>div{height:100%;width:0;background:linear-gradient(90deg,var(--azul),var(--rosa));transition:width .35s ease}
+main{max-width:560px;margin:0 auto;padding:24px 20px calc(28px + env(safe-area-inset-bottom))}
+.tela{animation:entra .35s ease both}
+@keyframes entra{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.etapa{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--rosa);margin:0 0 8px}
+h1,h2{font-family:Montserrat,sans-serif;margin:0;color:var(--azul-esc)}
+h1{font-size:30px;line-height:1.15;font-weight:800}
+h2{font-size:22px;line-height:1.3;font-weight:700;text-wrap:balance}
+.dica{color:var(--suave);font-size:15px;margin:8px 0 0}
+.card{background:#fff;border-radius:20px;padding:24px;box-shadow:0 1px 2px rgba(20,40,80,.06),0 8px 24px rgba(20,40,80,.06)}
+.respostas{margin-top:22px;display:flex;flex-direction:column;gap:10px}
+.escala{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:22px}
+.esc{border:2px solid var(--linha);background:#fff;border-radius:16px;padding:14px 2px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;transition:all .15s;min-height:84px}
+.esc b{font-family:Montserrat,sans-serif;font-size:24px;color:var(--azul)}
+.esc span{font-size:11px;line-height:1.2;color:var(--suave);text-align:center}
+.esc:hover{border-color:var(--azul)}
+.esc.sel{background:var(--azul);border-color:var(--azul)}
+.esc.sel b,.esc.sel span{color:#fff}
+.opc{border:2px solid var(--linha);background:#fff;border-radius:16px;padding:16px 18px;display:flex;align-items:center;gap:14px;text-align:left;cursor:pointer;font-size:16px;font-weight:500;transition:all .15s;min-height:56px}
+.opc:hover{border-color:var(--azul)}
+.opc i{flex-shrink:0;width:22px;height:22px;border:2px solid #9AA8B8;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.opc.quad i{border-radius:7px}
+.opc.sel{border-color:var(--azul);background:var(--azul-claro)}
+.opc.sel i{border-color:var(--azul);background:var(--azul)}
+.opc.sel i::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+.opc.quad.sel i::after{width:10px;height:6px;border-radius:0;background:none;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translate(1px,-1px)}
+.item{padding:16px 0;border-top:1px solid var(--linha)}
+.item:first-child{border-top:0;padding-top:4px}
+.item p{margin:0 0 10px;font-weight:600;font-size:16px}
+.mini{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.mini button{border:2px solid var(--linha);background:#fff;border-radius:12px;height:48px;font-family:Montserrat,sans-serif;font-weight:700;font-size:18px;color:var(--azul);cursor:pointer}
+.mini button.sel{background:var(--azul);border-color:var(--azul);color:#fff}
+.legenda{display:flex;justify-content:space-between;font-size:12px;color:var(--suave);margin-top:10px}
+.nps{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:22px}
+.nps button{border:2px solid var(--linha);background:#fff;border-radius:14px;height:56px;font-family:Montserrat,sans-serif;font-weight:700;font-size:20px;color:var(--azul);cursor:pointer}
+.nps button.sel{background:var(--rosa);border-color:var(--rosa);color:#fff}
+textarea{width:100%;min-height:150px;margin-top:20px;border:2px solid var(--linha);border-radius:16px;padding:14px 16px;font:inherit;font-size:16px;resize:vertical;outline:none}
+textarea:focus{border-color:var(--azul)}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:12px}
+.btn{border:0;border-radius:999px;padding:16px 28px;font-family:Montserrat,sans-serif;font-weight:700;font-size:16px;cursor:pointer;min-height:52px;transition:transform .1s,opacity .2s}
+.btn:active{transform:scale(.97)}
+.btn.prim{background:var(--azul);color:#fff}
+.btn.rosa{background:var(--rosa);color:#fff}
+.btn[disabled]{opacity:.35;cursor:default}
+.btn.link{background:none;color:var(--suave);padding:16px 4px}
+.boas{text-align:center;padding-top:8px}
+.coracao{width:76px;height:76px;border-radius:50%;background:var(--rosa-claro);display:flex;align-items:center;justify-content:center;margin:0 auto 20px}
+.boas h1{margin-bottom:12px}
+.boas p{color:var(--suave);font-size:16px;line-height:1.55;margin:0 0 6px}
+.selos{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:18px 0 26px}
+.selo{background:var(--azul-claro);color:var(--azul-esc);font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px}
+.boas .btn{width:100%}
+.aviso{background:#FFF4E0;color:#7A4A00;border-radius:14px;padding:12px 14px;font-size:14px;margin-top:16px}
+.rodape{text-align:center;font-size:12px;color:var(--suave);margin-top:24px}
+</style>
+</head>
+<body>
+<header class="topo"><img src="logo-branca.png" alt="Santa Casa de Feira de Santana"></header>
+<div class="barra" aria-hidden="true"><div id="progresso"></div></div>
+<main id="app" aria-live="polite"></main>
+
+<script src="config.js"></script>
+<script>
+(function(){
+  var app = document.getElementById("app");
+  var bar = document.getElementById("progresso");
+  var N = QUESTIONS.length;
+  var state = { i: -1, a: {} };
+  var KEY = "caminhada_amor_iv_avaliacao_enviada";
+  var forceNew = /[?&]novo=1/.test(location.search);
+
+  function jaEnviou(){ try { return !forceNew && localStorage.getItem(KEY) === "1"; } catch(e){ return false; } }
+  function marcaEnviou(){ try { localStorage.setItem(KEY, "1"); } catch(e){} }
+
+  function el(tag, cls, text){
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  var HEART = '<svg width="38" height="38" viewBox="0 0 24 24" fill="#D9487A" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4h2c.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>';
+
+  function setBar(){ bar.style.width = (state.i < 0 ? 0 : Math.min(100, (state.i / N) * 100)) + "%"; }
+
+  function valido(q){
+    var v = state.a[q.id];
+    if (q.optional) return true;
+    if (q.type === "multiscale") return q.items.every(function(it){ return state.a[it.id] != null; });
+    if (q.type === "multi") return Array.isArray(v) && v.length > 0;
+    return v != null && v !== "";
+  }
+
+  function ir(d){ state.i += d; render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+  var timer = null;
+  function avancaAuto(){ clearTimeout(timer); timer = setTimeout(function(){ ir(1); }, 380); }
+
+  function render(){
+    setBar();
+    app.innerHTML = "";
+    if (state.i < 0) return renderBoas();
+    if (state.i >= N) return renderEnvio();
+    var q = QUESTIONS[state.i];
+    var tela = el("section", "tela");
+    var card = el("div", "card");
+    card.appendChild(el("p", "etapa", "Pergunta " + (state.i + 1) + " de " + N + " · " + q.label));
+    card.appendChild(el("h2", null, q.text));
+    if (q.hint) card.appendChild(el("p", "dica", q.hint));
+
+    if (q.type === "scale"){
+      var g = el("div", "escala");
+      [1,2,3,4,5].forEach(function(n){
+        var b = el("button", "esc" + (state.a[q.id] === n ? " sel" : ""));
+        b.type = "button";
+        b.setAttribute("aria-label", n + " – " + SCALE_LABELS[n]);
+        b.appendChild(el("b", null, String(n)));
+        b.appendChild(el("span", null, SCALE_LABELS[n]));
+        b.onclick = function(){ state.a[q.id] = n; render(); avancaAuto(); };
+        g.appendChild(b);
+      });
+      card.appendChild(g);
+    }
+    else if (q.type === "multiscale"){
+      var box = el("div", "respostas");
+      q.items.forEach(function(it){
+        var item = el("div", "item");
+        item.appendChild(el("p", null, it.text));
+        var m = el("div", "mini");
+        [1,2,3,4,5].forEach(function(n){
+          var b = el("button", state.a[it.id] === n ? "sel" : "", String(n));
+          b.type = "button";
+          b.setAttribute("aria-label", it.text + ": " + n + " – " + SCALE_LABELS[n]);
+          b.onclick = function(){ state.a[it.id] = n; render(); };
+          m.appendChild(b);
+        });
+        item.appendChild(m);
+        box.appendChild(item);
+      });
+      card.appendChild(box);
+      var lg = el("div", "legenda");
+      lg.appendChild(el("span", null, "1 = Muito ruim"));
+      lg.appendChild(el("span", null, "5 = Excelente"));
+      card.appendChild(lg);
+    }
+    else if (q.type === "choice" || q.type === "multi"){
+      var lista = el("div", "respostas");
+      q.options.forEach(function(op){
+        var multi = q.type === "multi";
+        var cur = state.a[q.id];
+        var sel = multi ? (Array.isArray(cur) && cur.indexOf(op) >= 0) : cur === op;
+        var b = el("button", "opc" + (multi ? " quad" : "") + (sel ? " sel" : ""));
+        b.type = "button";
+        b.setAttribute("aria-pressed", sel ? "true" : "false");
+        b.appendChild(el("i"));
+        b.appendChild(el("span", null, op));
+        b.onclick = function(){
+          if (multi){
+            var arr = Array.isArray(state.a[q.id]) ? state.a[q.id].slice() : [];
+            var k = arr.indexOf(op);
+            if (k >= 0) arr.splice(k, 1); else arr.push(op);
+            state.a[q.id] = arr; render();
+          } else { state.a[q.id] = op; render(); avancaAuto(); }
+        };
+        lista.appendChild(b);
+      });
+      card.appendChild(lista);
+    }
+    else if (q.type === "nps"){
+      var n = el("div", "nps");
+      for (var k = 0; k <= 10; k++){ (function(v){
+        var b = el("button", state.a[q.id] === v ? "sel" : "", String(v));
+        b.type = "button";
+        b.onclick = function(){ state.a[q.id] = v; render(); avancaAuto(); };
+        n.appendChild(b);
+      })(k); }
+      card.appendChild(n);
+      var lg2 = el("div", "legenda");
+      lg2.appendChild(el("span", null, "0 = Muito ruim"));
+      lg2.appendChild(el("span", null, "10 = Excelente"));
+      card.appendChild(lg2);
+    }
+    else if (q.type === "text"){
+      var t = el("textarea");
+      t.placeholder = "Escreva aqui (opcional)";
+      t.value = state.a[q.id] || "";
+      t.maxLength = 1500;
+      t.oninput = function(){ state.a[q.id] = t.value; };
+      card.appendChild(t);
+    }
+
+    var nav = el("div", "nav");
+    var voltar = el("button", "btn link", "← Voltar");
+    voltar.type = "button";
+    voltar.onclick = function(){ clearTimeout(timer); ir(-1); };
+    var ultima = state.i === N - 1;
+    var prox = el("button", "btn " + (ultima ? "rosa" : "prim"), ultima ? "Enviar respostas" : "Próxima");
+    prox.type = "button";
+    prox.disabled = !valido(q);
+    prox.onclick = function(){ clearTimeout(timer); ir(1); };
+    nav.appendChild(voltar); nav.appendChild(prox);
+    card.appendChild(nav);
+    tela.appendChild(card);
+    app.appendChild(tela);
+  }
+
+  function renderBoas(){
+    var tela = el("section", "tela boas");
+    var c = el("div", "card");
+    var h = el("div", "coracao"); h.innerHTML = HEART; c.appendChild(h);
+    c.appendChild(el("h1", null, "Avaliação da IV Caminhada do Amor"));
+    c.appendChild(el("p", null, "Sua opinião ajuda a fazer uma V Caminhada ainda melhor. Os resultados aparecem ao vivo na tela da reunião."));
+    var s = el("div", "selos");
+    ["13 perguntas", "Cerca de 3 minutos", "Respostas anônimas"].forEach(function(t){ s.appendChild(el("span", "selo", t)); });
+    c.appendChild(s);
+    if (jaEnviou()){
+      c.appendChild(el("p", null, "Você já enviou sua avaliação neste aparelho. Muito obrigado!"));
+    } else {
+      var b = el("button", "btn prim", "Começar");
+      b.type = "button";
+      b.onclick = function(){ ir(1); };
+      c.appendChild(b);
+    }
+    if (SCRIPT_URL.indexOf("http") !== 0) c.appendChild(el("div", "aviso", "Modo de teste: a URL do Apps Script ainda não foi configurada no arquivo config.js, então as respostas não serão gravadas."));
+    tela.appendChild(c);
+    app.appendChild(tela);
+    app.appendChild(el("p", "rodape", "Santa Casa de Feira de Santana · Comitê organizador"));
+  }
+
+  function payload(){
+    var p = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7) };
+    QUESTIONS.forEach(function(q){
+      if (q.type === "multiscale") q.items.forEach(function(it){ p[it.id] = state.a[it.id]; });
+      else p[q.id] = state.a[q.id] == null ? "" : state.a[q.id];
+    });
+    return p;
+  }
+
+  function renderEnvio(){
+    var tela = el("section", "tela boas");
+    var c = el("div", "card");
+    var h = el("div", "coracao"); h.innerHTML = HEART; c.appendChild(h);
+    var tit = el("h1", null, "Enviando…");
+    var txt = el("p", null, "Só um instante.");
+    c.appendChild(tit); c.appendChild(txt);
+    tela.appendChild(c); app.appendChild(tela);
+
+    if (SCRIPT_URL.indexOf("http") !== 0){
+      tit.textContent = "Teste concluído";
+      txt.textContent = "No modo de teste as respostas não são gravadas. Configure a URL do Apps Script no config.js.";
+      return;
+    }
+    fetch(SCRIPT_URL, {
+      method: "POST", mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload())
+    }).then(function(){
+      marcaEnviou();
+      tit.textContent = "Obrigado!";
+      txt.textContent = "Sua avaliação foi registrada. Acompanhe os resultados ao vivo na tela da reunião.";
+      bar.style.width = "100%";
+    }).catch(function(){
+      tit.textContent = "Não foi possível enviar";
+      txt.textContent = "Verifique a conexão com a internet e tente de novo.";
+      var b = el("button", "btn prim", "Tentar novamente");
+      b.type = "button"; b.style.marginTop = "18px";
+      b.onclick = function(){ render(); };
+      c.appendChild(b);
+    });
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -82,14 +82,14 @@ textarea:focus{border-color:var(--azul)}
 <div class="barra" aria-hidden="true"><div id="progresso"></div></div>
 <main id="app" aria-live="polite"></main>
 
-<script src="config.js"></script>
+<script src="config.js?v=2"></script>
 <script>
 (function(){
   var app = document.getElementById("app");
   var bar = document.getElementById("progresso");
   var N = QUESTIONS.length;
   var state = { i: -1, a: {} };
-  var KEY = "caminhada_amor_iv_avaliacao_enviada";
+  var KEY = "caminhada_amor_iv_avaliacao_oficial";
   var forceNew = /[?&]novo=1/.test(location.search);
 
   function jaEnviou(){ try { return !forceNew && localStorage.getItem(KEY) === "1"; } catch(e){ return false; } }

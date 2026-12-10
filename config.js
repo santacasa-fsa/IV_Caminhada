@@ -12,7 +12,7 @@ const QUESTIONS = [
     text: "Como você avalia o espaço da caminhada: percurso, estrutura e acesso?" },
   { id: "horario", type: "choice", label: "Horário",
     text: "O horário das 6h30 foi adequado?",
-    options: ["Sim", "Poderia ser mais cedo", "Poderia ser mais tarde"] },
+    options: ["Sim", "Sim, mas o atraso atrapalhou a programação", "Poderia ser mais cedo"] },
   { id: "atracoes", type: "multiscale", label: "Atrações",
     text: "Dê uma nota de 1 a 5 para cada atração.",
     items: [
